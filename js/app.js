@@ -1,9 +1,4 @@
-const app = Vue.createApp({
-  data() {
-    return {
-      title: document.title
-    };
-  }
-});
+const app = Vue.createApp({});
 
+app.use(router);
 app.mount('#app');
