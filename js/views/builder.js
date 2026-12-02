@@ -1,4 +1,4 @@
-const BuilderView = {
+const BuilderView = registerComponent('builder-view', {
 	template: `
 		<div class="container py-4">
 			<h1>Build Character</h1>
@@ -8,4 +8,4 @@ const BuilderView = {
 			</router-link>
 		</div>
 	`
-};
+});

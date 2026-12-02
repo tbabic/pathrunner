@@ -1,0 +1,15 @@
+const ManifestScripts = [
+	'js/model/character-info.js',
+	'js/model/character.js',
+	'js/components/base-input-component.js',
+	'js/components/field-label-component.js',
+	'js/components/input-component.js',
+	'js/components/link-buttons.js',
+	'js/components/selection-component.js',
+	'js/components/text-area-component.js',
+	'js/views/builder.js',
+	'js/views/home.js',
+	'js/views/runner.js',
+	'js/views/builder/character-info.js',
+	'js/views/builder/create-new-character.js',
+];

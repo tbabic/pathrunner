@@ -1,4 +1,4 @@
-const RunnerView = {
+const RunnerView = registerComponent('runner-view', {
 	template: `
 		<div class="container py-4">
 			<h1>Run Character</h1>
@@ -8,4 +8,4 @@ const RunnerView = {
 			</router-link>
 		</div>
 	`
-};
+});

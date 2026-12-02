@@ -1,3 +1,11 @@
 .home-actions {
   max-width: 320px;
 }
+
+.form-select.select-placeholder {
+	color: var(--bs-secondary-color);
+}
+
+.form-select option {
+	color: var(--bs-body-color);
+}
