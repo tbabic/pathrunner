@@ -17,6 +17,9 @@ const ManifestScripts = [
 	'js/components/field-label-component.js',
 	'js/components/input-component.js',
 	'js/components/link-buttons.js',
+	'js/components/modal-selector.js',
+	'js/components/modal.js',
+	'js/components/multiple-selection-component.js',
 	'js/components/selection-component.js',
 	'js/components/text-area-component.js',
 	'js/views/builder.js',
@@ -25,4 +28,5 @@ const ManifestScripts = [
 	'js/views/builder/character-info-view.js',
 	'js/views/builder/new-character-view.js',
 	'js/views/builder/race-view.js',
+	'js/views/builder/racial-trait-selector.js',
 ];

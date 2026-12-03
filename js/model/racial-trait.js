@@ -1,9 +1,11 @@
 class RacialTrait {
 
+	id = null;
 	name = '';
-	type = null;
 	description = '';
 	effects = [];
+	choiceEffects = [];
+	choiceEffectsCount = 0;
 	replaces = [];
 
 	isBase() {
@@ -15,22 +17,13 @@ class RacialTrait {
 	}
 }
 
-const RacialTraitType = {
-	FIXED: 'fixed',
-	CHOICE: 'choice'
-};
-
 class CharacterRacialTrait {
 
 	trait = null;
 	choices = [];
 
 	getEffects() {
-		if (this.trait.type === RacialTraitType.FIXED) {
-			return this.trait.effects;
-		}
-
-		return this.choices;
+		return this.trait.effects.concat(this.choices);
 	}
 
 }

@@ -9,6 +9,11 @@ class DescriptiveEffectValue extends EffectValue {
 
 }
 
+class ClassSkillEffectValue extends EffectValue {
+	
+}
+
+
 class NumericEffectValue extends EffectValue {
 
 	targetProperty = null;
@@ -24,3 +29,6 @@ class Penalty extends NumericEffectValue {};
 class FixedValue extends NumericEffectValue {}
 
 class Multiplier extends NumericEffectValue {}
+
+
+

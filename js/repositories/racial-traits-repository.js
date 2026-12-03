@@ -8,22 +8,26 @@ class RacialTraitsRepository extends BaseRepository {
 		for (const row of rows) {
 			if (!this.traits[row.id]) {
 				const trait = new RacialTrait();
+				trait.id = row.id;
 				trait.name = row.name;
-				trait.type = row.traitType;
 				trait.description = row.description;
+				trait.choiceCount = Number(row.choiceCount);
 				trait.replaces = row.replaces ? row.replaces.split(',') : [];
 
 				this.traits[row.id] = trait;
 			}
 
 			if (row.effectValueType) {
-				const effectValue = this.createEffectValue(row);
-
+				const trait = this.traits[row.id];
 				const effect = new EffectDefinition();
-				effect.name = this.traits[row.id].name;
-				effect.effectValues.push(effectValue);
+				effect.name = trait.name;
+				effect.effectValues.push(this.createEffectValue(row));
 
-				this.traits[row.id].effects.push(effect);
+				if (row.isChoice === 'true') {
+					trait.choiceEffects.push(effect);
+				} else {
+					trait.effects.push(effect);
+				}
 			}
 		}
 	}
@@ -34,7 +38,8 @@ class RacialTraitsRepository extends BaseRepository {
 			Penalty,
 			FixedValue,
 			Multiplier,
-			DescriptiveEffectValue
+			DescriptiveEffectValue,
+			ClassSkillEffectValue
 		};
 
 		const effectValue = new classes[row.effectValueType]();
@@ -47,6 +52,10 @@ class RacialTraitsRepository extends BaseRepository {
 			effectValue.situationalCondition = row.situationalCondition || null;
 		}
 
+		if (effectValue instanceof ClassSkillEffectValue) {
+			effectValue.targetProperty = row.targetProperty;
+		}
+
 		return effectValue;
 	}
 
@@ -57,17 +66,18 @@ class RacialTraitsRepository extends BaseRepository {
 	getAlternateTraits(raceName) {
 		const traits = [];
 		const prefix = raceName.toLowerCase() + '-';
-	
+
 		for (const id in this.traits) {
 			const trait = this.traits[id];
-	
+
 			if (id.startsWith(prefix) && trait.isAlternate()) {
 				traits.push(trait);
 			}
 		}
-	
+
 		return traits;
 	}
+
 }
 
 const racialTraitsRepository = new RacialTraitsRepository();
