@@ -17,10 +17,8 @@ const RacialTraitSelectorView = registerComponent('racial-trait-selector-view', 
 
 	methods: {
 		isTraitActive(id) {
-			const trait = racialTraitsRepository.get(id);
-
 			return this.race.racialTraits.some(
-				racialTrait => Vue.toRaw(racialTrait.trait) === trait
+				racialTrait => racialTrait.trait.id === id
 			);
 		},
 
