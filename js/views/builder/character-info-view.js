@@ -1,4 +1,4 @@
-const CharacterInfoView = registerComponent('character-info', {
+const CharacterInfoView = registerComponent('character-info-view', {
 
 	components: {
 		'input-field': InputComponent,

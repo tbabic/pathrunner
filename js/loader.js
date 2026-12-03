@@ -12,9 +12,19 @@ async function loadScripts(paths) {
 };
 
 
-loadScripts(ManifestScripts)
-	.then(() => loadScripts(['js/router.js', 'js/app.js']))
-	.catch(console.error);
+const PriorityScripts = [
+	'js/model/effect-target.js',
+	'js/model/target-property.js',
+	'js/model/creature.js',
+	'js/model/effect-value.js'
+];
+
+const RemainingScripts = ManifestScripts.filter(path => !PriorityScripts.includes(path));
+
+loadScripts(PriorityScripts)
+.then(() =>loadScripts(RemainingScripts))
+.then(() => loadScripts(['js/router.js', 'js/app.js']))
+.catch(console.error);
 
 
 const componentRegistry = {};

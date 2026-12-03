@@ -1,0 +1,3 @@
+class Creature extends EffectTarget {
+
+}

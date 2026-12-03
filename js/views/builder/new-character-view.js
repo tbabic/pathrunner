@@ -1,4 +1,4 @@
-const CreateNewCharacterView = registerComponent('create-new-character', {
+const NewCharacterView = registerComponent('new-character-view', {
 
 	data() {
 		const character = new Character();
@@ -10,6 +10,11 @@ const CreateNewCharacterView = registerComponent('create-new-character', {
 					title: 'Character Details',
 					component: Vue.markRaw(CharacterInfoView),
 					props: { info: character.info }
+				},
+				{
+					title: 'Race',
+					component: Vue.markRaw(RaceView),
+					props: { character: character }
 				}
 			]
 		};
@@ -22,7 +27,7 @@ const CreateNewCharacterView = registerComponent('create-new-character', {
 
 			<details v-for="(section, index) in sections"
 				:key="section.title"
-				:open="index === 0"
+				:open="index === 0 || index === 1"
 				class="card mb-3">
 
 				<summary class="card-header fw-bold">
