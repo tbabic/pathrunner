@@ -5,7 +5,7 @@ class RacialTrait {
 	description = '';
 	effects = [];
 	choiceEffects = [];
-	choiceEffectsCount = 0;
+	choiceCount = 0;
 	replaces = [];
 
 	isBase() {
