@@ -10,7 +10,7 @@ class DescriptiveEffectValue extends EffectValue {
 }
 
 class ClassSkillEffectValue extends EffectValue {
-	
+	targetProperty = null;
 }
 
 
