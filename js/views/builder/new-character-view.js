@@ -38,14 +38,6 @@ const NewCharacterView = registerComponent('new-character-view', {
 						character: character
 					}
 				},
-				{
-					key: 'abilityScores',
-					title: 'Ability Scores',
-					component: 'ability-scores-view',
-					props: {
-						character: character
-					}
-				}
 				
 			]
 		};

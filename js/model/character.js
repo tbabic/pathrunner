@@ -69,7 +69,7 @@ class Character {
 	}
 	
 	removeEffects(effects) {
-		for (const effect of effects) {
+		for (const effect of effects.slice()) {
 			this.removeEffect(effect);
 		}
 	}
