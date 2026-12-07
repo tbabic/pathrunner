@@ -9,17 +9,36 @@ class DescriptiveEffectValue extends EffectValue {
 
 }
 
-class ClassSkillEffectValue extends EffectValue {
-	targetProperty = null;
+class TargetedEffectValue extends EffectValue {
+	targetPropertyName = null;
+	source = null;
 }
 
+class ClassSkillEffectValue extends TargetedEffectValue {
+	
+}
 
-class NumericEffectValue extends EffectValue {
+const StackingRule = {
 
-	targetProperty = null;
+	DEFAULT: 'default',
+	YES: 'yes',
+	FALSE: 'no'
+
+};
+
+class NumericEffectValue extends TargetedEffectValue {
+
 	value = null;
-	type = null;
+	type = BonusType.UNTYPED;
 	situationalCondition = null;
+	stackingRule = StackingRule.DEFAULT;
+
+	isStacking() {
+		if (this.stackingRule !==  StackingRule.DEFAULT) {
+			return this.stackingRule == StackingRule.YES;
+		}
+		return this.type.stackable;
+	}
 
 }
 class Bonus extends NumericEffectValue {};

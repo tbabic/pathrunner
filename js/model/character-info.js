@@ -1,4 +1,4 @@
-class CharacterInfo {
+class CharacterInfo extends Creature {
 
 	name = '';
 	description = '';

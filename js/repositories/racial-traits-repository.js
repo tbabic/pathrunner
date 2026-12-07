@@ -8,25 +8,27 @@ class RacialTraitsRepository extends BaseRepository {
 		for (const row of rows) {
 			if (!this.traits[row.id]) {
 				const trait = new RacialTrait();
+
 				trait.id = row.id;
 				trait.name = row.name;
 				trait.description = row.description;
 				trait.choiceCount = Number(row.choiceCount);
-				trait.replaces = row.replaces ? row.replaces.split(',') : [];
+				trait.replaces = row.replaces
+					? row.replaces.split(',').map(id => id.trim())
+					: [];
 
 				this.traits[row.id] = trait;
 			}
 
+			const trait = this.traits[row.id];
+
 			if (row.effectValueType) {
-				const trait = this.traits[row.id];
-				const effect = new EffectDefinition();
-				effect.name = trait.name;
-				effect.effectValues.push(this.createEffectValue(row));
+				const effectValue = this.createEffectValue(row);
 
 				if (row.isChoice === 'true') {
-					trait.choiceEffects.push(effect);
+					trait.choiceEffects.push(effectValue);
 				} else {
-					trait.effects.push(effect);
+					trait.effectValues.push(effectValue);
 				}
 			}
 		}
@@ -43,17 +45,21 @@ class RacialTraitsRepository extends BaseRepository {
 		};
 
 		const effectValue = new classes[row.effectValueType]();
+
 		effectValue.description = row.effectDescription;
 
-		if (effectValue instanceof NumericEffectValue) {
-			effectValue.targetProperty = row.targetProperty;
-			effectValue.value = Number(row.value);
-			effectValue.type = row.bonusType || null;
-			effectValue.situationalCondition = row.situationalCondition || null;
+		if (effectValue instanceof TargetedEffectValue) {
+			effectValue.targetPropertyName = row.targetProperty;
+			effectValue.source = row.id;
 		}
 
-		if (effectValue instanceof ClassSkillEffectValue) {
-			effectValue.targetProperty = row.targetProperty;
+		if (effectValue instanceof NumericEffectValue) {
+			effectValue.value = Number(row.value);
+			effectValue.situationalCondition = row.situationalCondition || null;
+
+			if (row.bonusType) {
+				effectValue.type = BonusType[row.bonusType.toUpperCase().replaceAll(' ', '_')];
+			}
 		}
 
 		return effectValue;
@@ -64,18 +70,11 @@ class RacialTraitsRepository extends BaseRepository {
 	}
 
 	getAlternateTraits(raceName) {
-		const traits = [];
 		const prefix = raceName.toLowerCase() + '-';
 
-		for (const id in this.traits) {
-			const trait = this.traits[id];
-
-			if (id.startsWith(prefix) && trait.isAlternate()) {
-				traits.push(trait);
-			}
-		}
-
-		return traits;
+		return Object.values(this.traits).filter(trait =>
+			trait.id.startsWith(prefix) && trait.isAlternate()
+		);
 	}
 
 }

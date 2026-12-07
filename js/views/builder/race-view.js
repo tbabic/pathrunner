@@ -4,11 +4,85 @@ const RaceView = registerComponent('race-view', {
 		character: Object
 	},
 
+	emits: ['completion-change', 'validation-change'],
+
 	data() {
 		return {
 			races: ['Human', 'Elf'],
 			racialOptions: null
 		};
+	},
+
+	computed: {
+		isComplete() {
+			const race = this.character.race;
+
+			if (!race || !race.name) {
+				return false;
+			}
+
+			for (const racialTrait of race.racialTraits) {
+				if (racialTrait.choices.length !== racialTrait.trait.choiceCount) {
+					return false;
+				}
+
+				for (const choice of racialTrait.choices) {
+					if (!choice) {
+						return false;
+					}
+				}
+			}
+
+			return true;
+		},
+
+		isValid() {
+			const race = this.character.race;
+
+			if (!race) {
+				return true;
+			}
+
+			for (const racialTrait of race.racialTraits) {
+				const choices = racialTrait.choices;
+
+				if (choices.length > racialTrait.trait.choiceCount) {
+					return false;
+				}
+
+				for (let i = 0; i < choices.length; i++) {
+					if (!choices[i]) {
+						continue;
+					}
+
+					if (!racialTrait.trait.choiceEffects.includes(choices[i])) {
+						return false;
+					}
+
+					if (choices.indexOf(choices[i]) !== i) {
+						return false;
+					}
+				}
+			}
+
+			return true;
+		}
+	},
+
+	watch: {
+		isComplete: {
+			immediate: true,
+			handler(value) {
+				this.$emit('completion-change', value);
+			}
+		},
+
+		isValid: {
+			immediate: true,
+			handler(value) {
+				this.$emit('validation-change', value);
+			}
+		}
 	},
 
 	methods: {
@@ -25,7 +99,7 @@ const RaceView = registerComponent('race-view', {
 				race.racialTraits.push(racialTrait);
 			}
 
-			this.character.race = race;
+			race.applyTo(this.character);
 		},
 
 		selectAlternateTrait(trait) {
@@ -38,10 +112,10 @@ const RaceView = registerComponent('race-view', {
 			);
 		},
 
-		getChoiceLabel(effect) {
-			const value = effect.effectValues[0];
-			return value.targetProperty || value.description;
-		},
+		getChoiceLabel(effectValue) {
+			console.log(effectValue);
+			return effectValue.targetPropertyName || effectValue.description;
+		}
 	},
 
 	template: `
@@ -91,7 +165,7 @@ const RaceView = registerComponent('race-view', {
 							:option-label="getChoiceLabel"
 							:initial-value="racialTrait.choices"
 							:hide-selected="true"
-							@change="choices => racialTrait.choices = choices"
+							@change="choices => racialTrait.setChoices(choices)"
 						/>
 
 					</div>

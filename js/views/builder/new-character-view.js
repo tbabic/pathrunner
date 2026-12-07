@@ -7,43 +7,74 @@ const NewCharacterView = registerComponent('new-character-view', {
 			character: character,
 			sections: [
 				{
+					key: 'info',
 					title: 'Character Details',
-					component: Vue.markRaw(CharacterInfoView),
-					props: { info: character.info }
+					component: 'character-info-view',
+					props: {
+						info: character.info
+					}
 				},
 				{
+					key: 'race',
 					title: 'Race',
-					component: Vue.markRaw(RaceView),
-					props: { character: character }
+					component: 'race-view',
+					props: {
+						character: character
+					}
+				},
+				{
+					key: 'ability-scores',
+					title: 'Ability Scores',
+					component: 'ability-scores-view',
+					props: {
+						character: character
+					}
+				},
+				{
+					key: 'class',
+					title: 'Class',
+					component: 'class-selector-view',
+					props: {
+						character: character
+					}
+				},
+				{
+					key: 'abilityScores',
+					title: 'Ability Scores',
+					component: 'ability-scores-view',
+					props: {
+						character: character
+					}
 				}
+				
 			]
 		};
 	},
 
 	template: `
 		<div class="container py-4">
-
 			<h2 class="mb-4">Create new character</h2>
 
-			<details v-for="(section, index) in sections"
-				:key="section.title"
-				:open="index === 0 || index === 1"
-				class="card mb-3">
+			<section-navigator :sections="sections">
 
-				<summary class="card-header fw-bold">
-					{{ section.title }}
-				</summary>
+				<template v-for="section in sections"
+					v-slot:[section.key]="{ setComplete, setValid }">
 
-				<div class="card-body">
-					<component :is="section.component" v-bind="section.props" />
-				</div>
+					<component
+						:is="section.component"
+						v-bind="section.props"
+						@completion-change="setComplete"
+						@validation-change="setValid"
+					/>
 
-			</details>
+				</template>
 
-			<router-link to="/" class="btn btn-outline-secondary">
+			</section-navigator>
+
+			<router-link to="/" class="btn btn-outline-secondary mt-4">
 				Cancel
 			</router-link>
-
 		</div>
 	`
+
 });

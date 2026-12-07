@@ -3,6 +3,35 @@ class Race {
 	name = '';
 	description = '';
 	racialTraits = [];
+	character = null;
+
+	applyTo(character) {
+		if (this.character !== null) {
+			return;
+		}
+		if (character.race !== null) {
+			character.race.removeFrom(character);
+		}
+
+		this.character = character;
+		this.character.race = this;
+
+		for (const racialTrait of this.racialTraits) {
+			racialTrait.applyTo(character);
+		}
+	}
+
+	removeFrom(character) {
+		if (this.character !== character) {
+			return;
+		}
+		
+		for (const racialTrait of this.racialTraits) {
+			racialTrait.removeFrom(character);
+		}
+		this.character.race = null;
+		this.character = null;
+	}
 
 	chooseAlternateTrait(trait) {
 		let characterTrait;
@@ -37,11 +66,12 @@ class Race {
 		}
 	
 		for (const index of indices) {
+			this.racialTraits[index].removeFrom(this.character);
 			this.racialTraits.splice(index, 1);
 		}
 	
 		this.racialTraits.push(characterTrait);
-	
+		characterTrait.applyTo(this.character);
 		return this.racialTraits[this.racialTraits.length - 1];
 	}
 
@@ -69,8 +99,27 @@ class Race {
 			replacedTraits.push(characterTrait);
 		}
 
+		for (const characterTrait of replacedTraits) {
+			characterTrait.applyTo(this.character);
+		}
+
+		this.racialTraits[index].removeFrom(this.character);
+
 		this.racialTraits.splice(index, 1);
 		this.racialTraits = this.racialTraits.concat(replacedTraits);
+	}
+
+	isValid() {
+
+		for (const racialTrait of this.racialTraits) {
+			const choices = racialTrait.choices;
+
+			if (choices.length != racialTrait.trait.choiceCount) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 }

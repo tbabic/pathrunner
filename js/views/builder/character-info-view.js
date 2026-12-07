@@ -10,6 +10,8 @@ const CharacterInfoView = registerComponent('character-info-view', {
 		info: Object
 	},
 
+	emits: ['completion-change', 'validation-change'],
+
 	data() {
 		return {
 			fields: [
@@ -93,6 +95,32 @@ const CharacterInfoView = registerComponent('character-info-view', {
 		};
 	},
 
+	computed: {
+		isComplete() {
+			return this.info.name.trim().length > 0;
+		},
+
+		isValid() {
+			return this.isComplete;
+		}
+	},
+
+	watch: {
+		isComplete: {
+			immediate: true,
+			handler(value) {
+				this.$emit('completion-change', value);
+			}
+		},
+
+		isValid: {
+			immediate: true,
+			handler(value) {
+				this.$emit('validation-change', value);
+			}
+		}
+	},
+
 	template: `
 		<div class="row g-3">
 			<div v-for="field in fields"
@@ -110,4 +138,5 @@ const CharacterInfoView = registerComponent('character-info-view', {
 			</div>
 		</div>
 	`
+
 });
