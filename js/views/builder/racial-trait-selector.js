@@ -24,7 +24,9 @@ const RacialTraitSelectorView = registerComponent('racial-trait-selector-view', 
 
 		getReplacementNames(trait) {
 			return trait.replaces.map(
-				id => racialTraitsRepository.get(id).name
+				id => this.racialOptions.baseRacialTraits.find(
+					baseTrait => baseTrait.id === id
+				).name
 			).join(', ');
 		}
 	},

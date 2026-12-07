@@ -4,7 +4,7 @@ class Character {
 	info = new CharacterInfo();
 	race = null;
 	abilityScores = new AbilityScores();
-	levels = [];
+	levels = new CharacterLevels();
 	traits = [];
 	feats = [];
 	skills = [];

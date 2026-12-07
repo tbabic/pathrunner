@@ -1,0 +1,2674 @@
+[
+	{
+		"name": "Human",
+		"description": "",
+		"baseRacialTraits": [
+			{
+				"id": "human-ability-score-trait",
+				"name": "Ability Score Bonus",
+				"description": "Choose one ability score for a +2 racial bonus.",
+				"choiceCount": 1,
+				"choiceEffects": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Strength",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Dexterity",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Constitution",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intelligence",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Wisdom",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Charisma",
+						"type": "racial",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-type-trait",
+				"name": "Type",
+				"description": "Humanoid (human).",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Humanoid (human)."
+					}
+				]
+			},
+			{
+				"id": "medium-size-trait",
+				"name": "Size",
+				"description": "Medium size. No size adjustments.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Medium size. No size adjustments."
+					}
+				]
+			},
+			{
+				"id": "normal-speed-trait",
+				"name": "Normal Speed",
+				"description": "Base land speed: 30 ft.",
+				"effectValues": [
+					{
+						"effectValueType": "FixedValue",
+						"targetPropertyName": "BaseLandSpeed",
+						"value": 30
+					}
+				]
+			},
+			{
+				"id": "bonus-feat-trait",
+				"name": "Bonus Feat",
+				"description": "One extra feat at level 1.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "One extra feat at level 1."
+					}
+				]
+			},
+			{
+				"id": "skilled-trait",
+				"name": "Skilled",
+				"description": "One extra skill rank at each character level, including level 1.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "One extra skill rank at each character level, including level 1."
+					}
+				]
+			},
+			{
+				"id": "human-languages-trait",
+				"name": "Languages",
+				"description": "Common and ethnic language if distinct. Bonus languages: any nonsecret language.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Common and ethnic language if distinct. Bonus languages: any nonsecret language."
+					}
+				]
+			}
+		],
+		"alternateRacialTraits": [
+			{
+				"id": "human-adoptive-parentage-trait",
+				"name": "Adoptive Parentage",
+				"description": "Choose nonhuman-subtype humanoid ancestry. Gain its languages and weapon familiarity or suitable Skill Focus/Weapon Focus if none.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Choose nonhuman-subtype humanoid ancestry. Gain its languages and weapon familiarity or suitable Skill Focus/Weapon Focus if none."
+					}
+				]
+			},
+			{
+				"id": "human-alchemically-enhanced-trait",
+				"name": "Alchemically Enhanced",
+				"description": "Choose Strength, Dexterity or Constitution +3 racial. -2 Fortitude vs poison. Adventure-path option.",
+				"choiceCount": 1,
+				"replaces": [
+					"human-ability-score-trait",
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Penalty",
+						"targetPropertyName": "Fortitude",
+						"situationalCondition": "vs poison",
+						"value": -2
+					}
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Strength",
+						"type": "racial",
+						"value": 3
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Dexterity",
+						"type": "racial",
+						"value": 3
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Constitution",
+						"type": "racial",
+						"value": 3
+					}
+				]
+			},
+			{
+				"id": "human-aquatic-ancestry-trait",
+				"name": "Aquatic Ancestry",
+				"description": "Racial Swim bonus = half level, Swim class skill, double breath duration. At bonus +8, take 10 swimming despite threats/distraction.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Racial Swim bonus = half level, double breath duration. At bonus +8, take 10 swimming despite threats/distraction."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Swim"
+					}
+				]
+			},
+			{
+				"id": "human-awareness-trait",
+				"name": "Awareness",
+				"description": "+1 racial saves and concentration.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Concentration",
+						"type": "racial",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "human-comprehensive-education-trait",
+				"name": "Comprehensive Education",
+				"description": "All Knowledge skills become class skills. +1 racial on Knowledge skills also granted by class levels.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "+1 racial on Knowledge skills also granted by class levels."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (arcana)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (dungeoneering)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (engineering)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (geography)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (history)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (local)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nobility)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (planes)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (religion)"
+					}
+				]
+			},
+			{
+				"id": "human-dimdweller-trait",
+				"name": "Dimdweller",
+				"description": "+2 racial Intimidate, Perception, Stealth when concealed by darkness or dim light. Darkvision 60 ft.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intimidate",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Perception",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Darkvision 60 ft."
+					}
+				]
+			},
+			{
+				"id": "human-draconic-heritage-trait",
+				"name": "Draconic Heritage",
+				"description": "Darkvision 10 ft., low-light vision. Ignore Cha prerequisites of Eldritch Heritage and dependent feats, restricted to draconic bloodline.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Darkvision 10 ft., low-light vision. Ignore Cha prerequisites of Eldritch Heritage and dependent feats, restricted to draconic bloodline."
+					}
+				]
+			},
+			{
+				"id": "human-dragon-scholar-trait",
+				"name": "Dragon Scholar",
+				"description": "+2 racial caster level checks vs dragon spell resistance, +3 racial Knowledge (arcana) about dragons.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevelCheck",
+						"type": "racial",
+						"situationalCondition": "vs dragon spell resistance",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (arcana)",
+						"type": "racial",
+						"situationalCondition": "about dragons",
+						"value": 3
+					}
+				]
+			},
+			{
+				"id": "human-dual-talent-trait",
+				"name": "Dual Talent",
+				"description": "Choose two distinct ability scores, each gaining +2 racial. Requires two selections.",
+				"choiceCount": 2,
+				"replaces": [
+					"human-ability-score-trait",
+					"bonus-feat-trait",
+					"skilled-trait"
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Strength",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Dexterity",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Constitution",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intelligence",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Wisdom",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Charisma",
+						"type": "racial",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-eye-for-talent-trait",
+				"name": "Eye for Talent",
+				"description": "+2 racial Sense Motive. New companion, bonded mount, cohort or familiar gains +2 to one chosen ability score.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Sense Motive",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Grant +2 to a chosen ability score of each acquired animal companion, bonded mount, cohort or familiar."
+					}
+				]
+			},
+			{
+				"id": "human-fey-magic-trait",
+				"name": "Fey Magic",
+				"description": "Choose ranger favored terrain, three druid cantrips and one 1st-level druid spell. Cha 11+: each as SLA 1/day in that terrain. CL = character level, DC = 10 + spell level + Cha modifier. Fey source. Choose two permanent class skills: Acrobatics, Bluff, Climb, Diplomacy, Disguise, Escape Artist, Fly, Knowledge (nature), Perception, Perform, Sense Motive, Sleight of Hand, Stealth, Swim, Use Magic Device. Low-light vision. Includes Fey Thoughts and Low-Light Vision, not separate swaps.",
+				"choiceCount": 2,
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Choose ranger favored terrain, three druid cantrips and one 1st-level druid spell. Cha 11+: each as SLA 1/day in that terrain. CL = character level, DC = 10 + spell level + Cha modifier. Fey source. Low-light vision."
+					}
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Acrobatics"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Bluff"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Climb"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Diplomacy"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Disguise"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Escape Artist"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Fly"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perception"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Act)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Comedy)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Dance)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Keyboard Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Oratory)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Percussion Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Sing)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (String Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Wind Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Sense Motive"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Sleight of Hand"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Stealth"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Swim"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Use Magic Device"
+					}
+				]
+			},
+			{
+				"id": "human-focused-study-trait",
+				"name": "Focused Study",
+				"description": "Bonus Skill Focus at levels 1, 8 and 16. Choose a skill each time.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus Skill Focus at levels 1, 8 and 16. Choose a skill each time."
+					}
+				]
+			},
+			{
+				"id": "human-frontier-survivor-trait",
+				"name": "Frontier Survivor",
+				"description": "Bonus Technologist, +2 racial Survival in city ruins.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus feat: Technologist"
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"situationalCondition": "in city ruins",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-giant-ancestry-trait",
+				"name": "Giant Ancestry",
+				"description": "+1 CMB and CMD, -2 Stealth.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CMB",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CMD",
+						"value": 1
+					},
+					{
+						"effectValueType": "Penalty",
+						"targetPropertyName": "Stealth",
+						"value": -2
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-fey-trait",
+				"name": "Heart of the Fey",
+				"description": "Low-light vision, +1 racial Reflex/Will, Knowledge (nature) and Perception class skills.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Reflex",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Will",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Low-light vision."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perception"
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-fields-trait",
+				"name": "Heart of the Fields",
+				"description": "Racial bonus = half level to one Craft or Profession. Ignore one fatigue/exhaustion-causing effect per day.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Racial bonus = half level to one Craft or Profession. Ignore one fatigue/exhaustion-causing effect per day."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-mountains-trait",
+				"name": "Heart of the Mountains",
+				"description": "+2 racial Climb and Acrobatics on narrow/uneven surfaces. High-altitude acclimation.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Climb",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Acrobatics",
+						"type": "racial",
+						"situationalCondition": "on narrow or uneven surfaces",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Acclimated to high altitude."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-sea-trait",
+				"name": "Heart of the Sea",
+				"description": "+2 racial Swim and Profession (sailor), both class skills. Double breath duration. +4 racial concentration underwater.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Swim",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Profession (sailor)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Concentration",
+						"type": "racial",
+						"situationalCondition": "cast underwater",
+						"value": 4
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Double breath duration."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Swim"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Profession (sailor)"
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-slums-trait",
+				"name": "Heart of the Slums",
+				"description": "+2 racial Sleight of Hand and Stealth, +4 racial Survival in cities/underground. Roll twice vs disease, keep better.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Sleight of Hand",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"situationalCondition": "in urban or underground terrain",
+						"value": 4
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Roll disease saves twice and keep better."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-snows-trait",
+				"name": "Heart of the Snows",
+				"description": "Cold severity reduced one category. +2 racial Fortitude vs cold, checks/saves against slipping/falling and CMD vs trip.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Fortitude",
+						"type": "racial",
+						"situationalCondition": "vs cold climate",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CMD",
+						"type": "racial",
+						"situationalCondition": "vs trip",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Cold severity reduced one category. +2 racial on checks and saves to avoid slipping/falling, including slippery Climb and Acrobatics."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-streets-trait",
+				"name": "Heart of the Streets",
+				"description": "+1 racial Reflex, +1 dodge AC adjacent to at least two allies. Ignore difficult terrain from crowds.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Reflex",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "ArmorClass",
+						"type": "dodge",
+						"situationalCondition": "adjacent to at least two allies",
+						"value": 1
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Crowds do not count as difficult terrain."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-sun-trait",
+				"name": "Heart of the Sun",
+				"description": "Heat severity reduced one category. +2 racial Fortitude vs heat and swarm/vermin poison or distraction.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Fortitude",
+						"type": "racial",
+						"situationalCondition": "vs hot climate or swarm/vermin poison or distraction",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Hot climate severity reduced one category."
+					}
+				]
+			},
+			{
+				"id": "human-heart-of-the-wilderness-trait",
+				"name": "Heart of the Wilderness",
+				"description": "Racial Survival bonus = half level. +5 racial Constitution checks to stabilize. Add half level to Con for death threshold.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "ConstitutionCheck",
+						"type": "racial",
+						"situationalCondition": "stabilize while dying",
+						"value": 5
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Racial Survival bonus = half level. Add half level to Con only for negative HP death threshold."
+					}
+				]
+			},
+			{
+				"id": "human-heroic-trait",
+				"name": "Heroic",
+				"description": "Optional hero points: 2 per level, or 3 with Blood of Heroes.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Optional hero points: 2 per level, or 3 with Blood of Heroes."
+					}
+				]
+			},
+			{
+				"id": "human-history-of-terrors-trait",
+				"name": "History of Terrors",
+				"description": "+2 racial saves vs mind-affecting, increased to +4 if also fear.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs mind-affecting",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs mind-affecting fear",
+						"value": 4
+					}
+				]
+			},
+			{
+				"id": "human-imposter-wary-trait",
+				"name": "Imposter-Wary",
+				"description": "+2 racial saves vs illusion. One free Sense Motive rank at each level.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs illusion",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "One extra Sense Motive rank each level."
+					}
+				]
+			},
+			{
+				"id": "human-industrious-trait",
+				"name": "Industrious",
+				"description": "+2 racial concentration and one chosen Craft/Profession skill.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Concentration",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Choose one Craft or Profession skill for +2 racial."
+					}
+				]
+			},
+			{
+				"id": "human-innovative-trait",
+				"name": "Innovative",
+				"description": "+2 racial Knowledge (arcana)/Spellcraft for original spell research, unfamiliar item creation or identifying unique magic. +2 racial Cha-based skills to promote new ideas/discovery.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (arcana)",
+						"type": "racial",
+						"situationalCondition": "original magical research or discovery",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Spellcraft",
+						"type": "racial",
+						"situationalCondition": "original magical research or discovery",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "+2 racial Cha-based skill checks to promote new ideology, discovery or progress."
+					}
+				]
+			},
+			{
+				"id": "human-institutional-memory-trait",
+				"name": "Institutional Memory",
+				"description": "+4 racial Knowledge about organizations, guilds or religions you belong to. May roll untrained.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge",
+						"type": "racial",
+						"situationalCondition": "about own organizations",
+						"value": 4
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "May attempt relevant Knowledge checks untrained."
+					}
+				]
+			},
+			{
+				"id": "human-military-tradition-trait",
+				"name": "Military Tradition",
+				"description": "Choose proficiency with up to two culturally appropriate martial/exotic weapons.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Choose proficiency with up to two culturally appropriate martial/exotic weapons."
+					}
+				]
+			},
+			{
+				"id": "human-mixed-heritage-trait",
+				"name": "Mixed Heritage",
+				"description": "Select a second Heart of the racial trait. Special replacement rule.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Select a second Heart of the racial trait. Special replacement rule."
+					}
+				]
+			},
+			{
+				"id": "human-one-of-the-multitude-trait",
+				"name": "One of the Multitude",
+				"description": "+1 racial Bluff, Diplomacy, Disguise, Sleight of Hand, Stealth within 10 ft. of at least two humanoids. +1 racial AoO while flanking.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Bluff",
+						"type": "racial",
+						"situationalCondition": "within 10 ft. of at least two humanoids",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"type": "racial",
+						"situationalCondition": "within 10 ft. of at least two humanoids",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Disguise",
+						"type": "racial",
+						"situationalCondition": "within 10 ft. of at least two humanoids",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Sleight of Hand",
+						"type": "racial",
+						"situationalCondition": "within 10 ft. of at least two humanoids",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"type": "racial",
+						"situationalCondition": "within 10 ft. of at least two humanoids",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"type": "racial",
+						"situationalCondition": "attack of opportunity while flanking",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "human-piety-trait",
+				"name": "Piety",
+				"description": "+2 racial Knowledge (religion), always class skill. 1/day before attack, save, ability or skill check, invoke deity aloud for +2 racial on that roll.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (religion)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Knowledge (religion) class skill. Spoken invocation 1/day before attack, save, ability or skill check: +2 racial to that roll."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (religion)"
+					}
+				]
+			},
+			{
+				"id": "human-poison-minion-trait",
+				"name": "Poison Minion",
+				"description": "Biting attackers exposed to mawbane poison: Fort DC 10 + half HD + Con modifier, 1/round for 4 rounds, 1d2 Con damage, cure 1 save.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Biting attackers exposed to mawbane poison: Fort DC 10 + half HD + Con modifier, 1/round for 4 rounds, 1d2 Con damage, cure 1 save."
+					}
+				]
+			},
+			{
+				"id": "human-powerful-presence-trait",
+				"name": "Powerful Presence",
+				"description": "Effective Charisma +2 for feat prerequisites. Bonus Persuasive.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Charisma",
+						"situationalCondition": "for feat prerequisites",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus feat: Persuasive"
+					}
+				]
+			},
+			{
+				"id": "human-practiced-hunter-trait",
+				"name": "Practiced Hunter",
+				"description": "+2 racial Stealth and Survival, both class skills.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Stealth and Survival class skills."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Stealth"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Survival"
+					}
+				]
+			},
+			{
+				"id": "human-psychic-defense-trait",
+				"name": "Psychic Defense",
+				"description": "+2 racial saves vs psychic spells and SLAs.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs psychic magic",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-rationalize-trait",
+				"name": "Rationalize",
+				"description": "+3 saves vs sanity damage.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"situationalCondition": "vs sanity damage",
+						"value": 3
+					}
+				]
+			},
+			{
+				"id": "human-reptilian-ancestry-trait",
+				"name": "Reptilian Ancestry",
+				"description": "+2 racial saves vs mind-affecting effects and poison.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs mind-affecting",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs poison",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-self-made-fate-trait",
+				"name": "Self-Made Fate",
+				"description": "+2 racial saves vs divine spells/SLAs and spells/SLAs of aeons, psychopomps and alignment-subtyped outsiders.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs divine magic or magic of aeons, psychopomps and alignment-subtyped outsiders",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-shadowhunter-trait",
+				"name": "Shadowhunter",
+				"description": "Nonmagical weapons (including natural/unarmed) deal half damage to incorporeal targets. Heal physical ability damage from undead attacks at 2 points per score per day. +2 saves to remove negative levels. Bonus Iron Will.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Nonmagical weapons (including natural/unarmed) deal half damage to incorporeal targets. Heal physical ability damage from undead attacks at 2 points per score per day."
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"situationalCondition": "remove negative levels",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus feat: Iron Will"
+					}
+				]
+			},
+			{
+				"id": "human-silver-tongued-trait",
+				"name": "Silver Tongued",
+				"description": "+2 Bluff and Diplomacy. Improve attitudes by up to three steps.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Bluff",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Diplomacy attitude improvement up to three steps."
+					}
+				]
+			},
+			{
+				"id": "human-social-ties-trait",
+				"name": "Social Ties",
+				"description": "+2 racial Diplomacy and skills to recruit organization teams/members. +1 racial Leadership score with feat.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SkillCheck",
+						"type": "racial",
+						"situationalCondition": "recruit for organization",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Leadership",
+						"type": "racial",
+						"situationalCondition": "with Leadership feat",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "human-tribalistic-trait",
+				"name": "Tribalistic",
+				"description": "+2 racial attack and skill checks to aid another human of same ethnicity. Requires non-Common ethnic language. Starts with ethnic language only. Bonus: Common, Giant, Goblin, Halfling.",
+				"replaces": [
+					"human-languages-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"type": "racial",
+						"situationalCondition": "aid another of same human ethnicity",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SkillCheck",
+						"type": "racial",
+						"situationalCondition": "aid another of same human ethnicity",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Non-Common ethnic language required and is sole starting language. Bonus languages: Common, Giant, Goblin, Halfling."
+					}
+				]
+			},
+			{
+				"id": "human-unstoppable-magic-trait",
+				"name": "Unstoppable Magic",
+				"description": "+2 racial caster level checks vs spell resistance.",
+				"replaces": [
+					"bonus-feat-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevelCheck",
+						"type": "racial",
+						"situationalCondition": "vs spell resistance",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "human-wayfarer-trait",
+				"name": "Wayfarer",
+				"description": "+2 racial Survival to avoid getting lost, Knowledge (geography/local). Two languages per Linguistics rank.",
+				"replaces": [
+					"skilled-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"situationalCondition": "avoid becoming lost",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (geography)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (local)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Learn two languages per Linguistics rank."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "Elf",
+		"description": "",
+		"baseRacialTraits": [
+			{
+				"id": "elf-ability-score-trait",
+				"name": "Ability Score Modifiers",
+				"description": "Dexterity +2, Intelligence +2, Constitution -2.",
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Dexterity",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intelligence",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Penalty",
+						"targetPropertyName": "Constitution",
+						"type": "racial",
+						"value": -2
+					}
+				]
+			},
+			{
+				"id": "elf-type-trait",
+				"name": "Type",
+				"description": "Humanoid (elf).",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Humanoid (elf)."
+					}
+				]
+			},
+			{
+				"id": "medium-size-trait",
+				"name": "Size",
+				"description": "Medium size. No size adjustments.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Medium size. No size adjustments."
+					}
+				]
+			},
+			{
+				"id": "normal-speed-trait",
+				"name": "Normal Speed",
+				"description": "Base land speed: 30 ft.",
+				"effectValues": [
+					{
+						"effectValueType": "FixedValue",
+						"targetPropertyName": "BaseLandSpeed",
+						"value": 30
+					}
+				]
+			},
+			{
+				"id": "low-light-vision-trait",
+				"name": "Low-Light Vision",
+				"description": "Double human sight distance in dim light.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Double human sight distance in dim light."
+					}
+				]
+			},
+			{
+				"id": "elven-immunities-trait",
+				"name": "Elven Immunities",
+				"description": "Magical sleep immunity. +2 racial saves vs enchantment.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Immune to magical sleep"
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs enchantment",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elven-magic-trait",
+				"name": "Elven Magic",
+				"description": "+2 racial caster level checks vs spell resistance and Spellcraft to identify magic item properties.",
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevelCheck",
+						"type": "racial",
+						"situationalCondition": "vs spell resistance",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Spellcraft",
+						"type": "racial",
+						"situationalCondition": "identify magic items",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "keen-senses-trait",
+				"name": "Keen Senses",
+				"description": "+2 racial bonus on Perception",
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Perception",
+						"type": "racial",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elven-weapon-familiarity-trait",
+				"name": "Weapon Familiarity",
+				"description": "Proficient with longsword, rapier, longbow and shortbow (including composite bows). Elven-named weapons are martial.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Proficient with longsword, rapier, longbow and shortbow (including composite bows). Elven-named weapons are martial."
+					}
+				]
+			},
+			{
+				"id": "elf-languages-trait",
+				"name": "Languages",
+				"description": "Common, Elven. Bonus: Celestial, Draconic, Gnoll, Gnome, Goblin, Orc, Sylvan.",
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Common, Elven. Bonus: Celestial, Draconic, Gnoll, Gnome, Goblin, Orc, Sylvan."
+					}
+				]
+			}
+		],
+		"alternateRacialTraits": [
+			{
+				"id": "elf-ageless-patience-trait",
+				"name": "Ageless Patience",
+				"description": "+2 racial skill checks when taking 20.",
+				"replaces": [
+					"elven-magic-trait",
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SkillCheck",
+						"type": "racial",
+						"situationalCondition": "taking 20",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-aquatic-mastery-trait",
+				"name": "Aquatic Mastery",
+				"description": "+1 DC of water descriptor spells.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SpellDC",
+						"situationalCondition": "water descriptor spells",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-arcane-focus-trait",
+				"name": "Arcane Focus",
+				"description": "+2 racial concentration to cast arcane spells defensively.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Concentration",
+						"type": "racial",
+						"situationalCondition": "cast arcane spells defensively",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-behind-the-veil-trait",
+				"name": "Behind the Veil",
+				"description": "+2 Bluff/Sleight of Hand while benefiting from cover or concealment.",
+				"replaces": [
+					"low-light-vision-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Bluff",
+						"situationalCondition": "while benefiting from cover or concealment",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Sleight of Hand",
+						"situationalCondition": "while benefiting from cover or concealment",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-blended-view-trait",
+				"name": "Blended View",
+				"description": "Requires low-light vision, retain it and gain darkvision 60 ft.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Requires low-light vision, retain it and gain darkvision 60 ft."
+					}
+				]
+			},
+			{
+				"id": "elf-blightborn-trait",
+				"name": "Blightborn",
+				"description": "+2 racial saves vs necromancy/curse spells and SLAs, and to remove temporary negative levels.",
+				"replaces": [
+					"elven-immunities-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs necromancy or curse magic",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "remove temporary negative levels",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-creepy-trait",
+				"name": "Creepy",
+				"description": "Non-elf humanoids suffer -1 saves vs your confusion/fear spells. +2 racial Intimidate to demoralize.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Non-elf humanoids take -1 on saves against your confusion or fear spells."
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intimidate",
+						"type": "racial",
+						"situationalCondition": "demoralize",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-crossbow-training-trait",
+				"name": "Crossbow Training",
+				"description": "If proficient: light crossbow reload free, heavy move. Heavy with Rapid Reload: free.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "If proficient: light crossbow reload free, heavy move. Heavy with Rapid Reload: free."
+					}
+				]
+			},
+			{
+				"id": "elf-darkvision-trait",
+				"name": "Darkvision",
+				"description": "Darkvision 60 ft. Dazzled in bright light or daylight spell radius.",
+				"replaces": [
+					"low-light-vision-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Darkvision 60 ft. Dazzled in bright light or daylight spell radius."
+					}
+				]
+			},
+			{
+				"id": "elf-desert-runner-trait",
+				"name": "Desert Runner",
+				"description": "+4 racial Constitution checks and Fortitude saves vs fatigue, exhaustion, running, forced marches, starvation, thirst, heat/cold.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "ConstitutionCheck",
+						"type": "racial",
+						"situationalCondition": "vs fatigue, exhaustion, exertion, starvation, thirst or climate",
+						"value": 4
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Fortitude",
+						"type": "racial",
+						"situationalCondition": "vs fatigue, exhaustion, exertion, starvation, thirst or climate",
+						"value": 4
+					}
+				]
+			},
+			{
+				"id": "elf-devoted-companion-trait",
+				"name": "Devoted Companion",
+				"description": "+1 racial attacks and caster level checks adjacent to ally below half HP.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"type": "racial",
+						"situationalCondition": "adjacent to ally below half HP",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevelCheck",
+						"type": "racial",
+						"situationalCondition": "adjacent to ally below half HP",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-dimdweller-trait",
+				"name": "Dimdweller",
+				"description": "+2 racial Intimidate, Perception, Stealth when concealed by darkness or dim light.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intimidate",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Perception",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"type": "racial",
+						"situationalCondition": "while concealed by darkness or dim light",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-disinterested-observer-trait",
+				"name": "Disinterested Observer",
+				"description": "+1 racial attacks and skill checks in readied combat actions.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"type": "racial",
+						"situationalCondition": "readied combat action",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SkillCheck",
+						"type": "racial",
+						"situationalCondition": "readied combat action",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-draconic-consular-trait",
+				"name": "Draconic Consular",
+				"description": "+1 Diplomacy and Knowledge (arcana).",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (arcana)",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-dragon-magic-trait",
+				"name": "Dragon Magic",
+				"description": "Draconic bloodline: effective Cha +2 for bloodline power/spell DCs and daily uses. Add draconic descriptor spells to class spell lists.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Draconic bloodline: effective Cha +2 for bloodline power/spell DCs and daily uses. Add draconic descriptor spells to class spell lists."
+					}
+				]
+			},
+			{
+				"id": "elf-dreamspeaker-trait",
+				"name": "Dreamspeaker",
+				"description": "+1 DC to divination spells and sleep effects. Cha 15+: dream SLA 1/day, CL = character level.",
+				"replaces": [
+					"elven-immunities-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SpellDC",
+						"situationalCondition": "divination spells or sleep effects",
+						"value": 1
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Cha 15+: dream SLA 1/day, CL = character level."
+					}
+				]
+			},
+			{
+				"id": "elf-dusksight-trait",
+				"name": "Dusksight",
+				"description": "Ranged attacks against targets in dim light: reroll cover-related miss chance, keep better. Total concealment unchanged.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Ranged attacks against targets in dim light: reroll cover-related miss chance, keep better. Total concealment unchanged."
+					}
+				]
+			},
+			{
+				"id": "elf-elemental-resistance-trait",
+				"name": "Elemental Resistance",
+				"description": "Choose acid, cold, electricity or fire resistance 5 permanently at creation.",
+				"choiceCount": 1,
+				"replaces": [
+					"elven-immunities-trait"
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Acid resistance 5"
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Cold resistance 5"
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Electricity resistance 5"
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Fire resistance 5"
+					}
+				]
+			},
+			{
+				"id": "elf-elven-arrogance-trait",
+				"name": "Elven Arrogance",
+				"description": "Elven Immunities racial save bonus increases to +3 vs enchantment from non-elf humanoids. Elven only, bonus Azlanti, Celestial, Draconic, Sylvan (Senzar instead of Sylvan in Tian Xia).",
+				"replaces": [
+					"elf-languages-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Increase Elven Immunities save bonus to +3 vs enchantment from non-elf humanoids if that trait is retained. Elven only, bonus Azlanti, Celestial, Draconic, Sylvan (Senzar instead of Sylvan in Tian Xia)."
+					}
+				]
+			},
+			{
+				"id": "elf-envoy-trait",
+				"name": "Envoy",
+				"description": "Int 11+: comprehend languages, detect magic, detect poison and read magic each SLA 1/day. CL = character level.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Int 11+: comprehend languages, detect magic, detect poison and read magic each SLA 1/day. CL = character level."
+					}
+				]
+			},
+			{
+				"id": "elf-eternal-grudge-trait",
+				"name": "Eternal Grudge",
+				"description": "+1 attacks vs dwarf/orc humanoids.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"situationalCondition": "vs dwarf or orc humanoid",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-fey-magic-trait",
+				"name": "Fey Magic",
+				"description": "Choose ranger favored terrain, three druid cantrips and one 1st-level druid spell. Cha 11+: each as SLA 1/day in that terrain. CL = character level, DC = 10 + spell level + Cha modifier. Fey source.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Choose ranger favored terrain, three druid cantrips and one 1st-level druid spell. Cha 11+: each as SLA 1/day in that terrain. CL = character level, DC = 10 + spell level + Cha modifier. Fey source."
+					}
+				]
+			},
+			{
+				"id": "elf-fey-thoughts-trait",
+				"name": "Fey Thoughts",
+				"description": "Choose two permanent class skills: Acrobatics, Bluff, Climb, Diplomacy, Disguise, Escape Artist, Fly, Knowledge (nature), Perception, Perform, Sense Motive, Sleight of Hand, Stealth, Swim, Use Magic Device.",
+				"choiceCount": 2,
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Acrobatics"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Bluff"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Climb"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Diplomacy"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Disguise"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Escape Artist"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Fly"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perception"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Act)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Comedy)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Dance)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Keyboard Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Oratory)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Percussion Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Sing)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (String Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Perform (Wind Instruments)"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Sense Motive"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Sleight of Hand"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Stealth"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Swim"
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Use Magic Device"
+					}
+				]
+			},
+			{
+				"id": "elf-fey-wisdom-trait",
+				"name": "Fey Wisdom",
+				"description": "+1 racial Diplomacy and Knowledge (nature), Knowledge (nature) class skill.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (nature)",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)"
+					}
+				]
+			},
+			{
+				"id": "elf-fey-sighted-trait",
+				"name": "Fey-Sighted",
+				"description": "Constant detect magic SLA, CL = character level.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Constant detect magic SLA, CL = character level."
+					}
+				]
+			},
+			{
+				"id": "elf-fleet-footed-trait",
+				"name": "Fleet-Footed",
+				"description": "Bonus Run feat, +2 racial initiative.",
+				"replaces": [
+					"keen-senses-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus feat: Run"
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Initiative",
+						"type": "racial",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-frostmelding-trait",
+				"name": "Frostmelding",
+				"description": "Meld into stone SLA 1/day but with snow/ice instead, duration 1 round/level, CL = character level.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Meld into stone SLA 1/day but with snow/ice instead, duration 1 round/level, CL = character level."
+					}
+				]
+			},
+			{
+				"id": "elf-human-raised-trait",
+				"name": "Human-Raised",
+				"description": "Bonus Skill Focus feat.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus Skill Focus feat."
+					}
+				]
+			},
+			{
+				"id": "elf-illustrious-urbanite-trait",
+				"name": "Illustrious Urbanite",
+				"description": "Bonus Spell Focus (conjuration, illusion or transmutation). Spells of selected school may spare structures.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus Spell Focus (conjuration, illusion or transmutation). Spells of selected school may spare structures."
+					}
+				]
+			},
+			{
+				"id": "elf-jininese-weapon-mastery-trait",
+				"name": "Jininese Weapon Mastery",
+				"description": "Proficient with fighting fans and tonfa. Katana, kusarigama, wakizashi count as martial.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Proficient with fighting fans and tonfa. Katana, kusarigama, wakizashi count as martial."
+					}
+				]
+			},
+			{
+				"id": "elf-keeper-of-secrets-trait",
+				"name": "Keeper of Secrets",
+				"description": "+1 enchantment DC vs humanoids. +2 racial Bluff/Linguistics to conceal facts.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SpellDC",
+						"situationalCondition": "enchantment vs humanoid",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Bluff",
+						"type": "racial",
+						"situationalCondition": "conceal facts",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Linguistics",
+						"type": "racial",
+						"situationalCondition": "conceal facts",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-light-against-darkness-trait",
+				"name": "Light against Darkness",
+				"description": "+1 attacks vs demon outsiders.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "AttackRoll",
+						"situationalCondition": "vs demon outsider",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-lightbringer-trait",
+				"name": "Lightbringer",
+				"description": "Immune to light-induced blindness/dazzle. Effective level +1 for light-based spells/effects including SLA/Su. Int 10+: light SLA at will.",
+				"replaces": [
+					"elven-immunities-trait",
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Immune to light-induced blindness/dazzle. Effective level +1 for light-based spells/effects including SLA/Su. Int 10+: light SLA at will."
+					}
+				]
+			},
+			{
+				"id": "elf-long-limbed-trait",
+				"name": "Long-Limbed",
+				"description": "Base land speed 35 ft. Overrides Normal Speed.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "FixedValue",
+						"targetPropertyName": "BaseLandSpeed",
+						"value": 35
+					}
+				]
+			},
+			{
+				"id": "elf-memories-beyond-death-trait",
+				"name": "Memories Beyond Death",
+				"description": "+2 racial saves vs fear. Choose two Knowledge class skills, +1 racial on any also granted by class.",
+				"choiceCount": 2,
+				"replaces": [
+					"elven-immunities-trait",
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs fear",
+						"value": 2
+					}
+				],
+				"choiceEffects": [
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (arcana)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (dungeoneering)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (engineering)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (geography)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (history)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (local)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nature)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (nobility)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (planes)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					},
+					{
+						"effectValueType": "ClassSkillEffectValue",
+						"targetPropertyName": "Knowledge (religion)",
+						"description": "+1 racial bonus on this skill if also granted by class."
+					}
+				]
+			},
+			{
+				"id": "elf-moonkissed-trait",
+				"name": "Moonkissed",
+				"description": "+1 racial on all saves.",
+				"replaces": [
+					"elven-immunities-trait",
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-natural-swimmer-trait",
+				"name": "Natural Swimmer",
+				"description": "+2 racial Swim, may take 10 while swimming despite danger/distraction.",
+				"replaces": [
+					"elven-magic-trait",
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Swim",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "May take 10 swimming even if threatened or distracted."
+					}
+				]
+			},
+			{
+				"id": "elf-overwhelming-magic-trait",
+				"name": "Overwhelming Magic",
+				"description": "Bonus Spell Focus feat.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Bonus Spell Focus feat."
+					}
+				]
+			},
+			{
+				"id": "elf-perfect-trait",
+				"name": "Perfect",
+				"description": "+1 racial Bluff/Diplomacy vs humanoids, +2 racial saves vs transmutation magic.",
+				"replaces": [
+					"elven-immunities-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Bluff",
+						"type": "racial",
+						"situationalCondition": "vs humanoid",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"type": "racial",
+						"situationalCondition": "vs humanoid",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"type": "racial",
+						"situationalCondition": "vs transmutation",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-poison-minion-trait",
+				"name": "Poison Minion",
+				"description": "Biting attackers exposed to mawbane poison: Fort DC 10 + half HD + Con modifier, 1/round for 4 rounds, 1d2 Con damage, cure 1 save.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Biting attackers exposed to mawbane poison: Fort DC 10 + half HD + Con modifier, 1/round for 4 rounds, 1d2 Con damage, cure 1 save."
+					}
+				]
+			},
+			{
+				"id": "elf-retreat-magic-trait",
+				"name": "Retreat Magic",
+				"description": "+1 racial caster level for range and duration of conjuration/illusion spells.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevel",
+						"type": "racial",
+						"situationalCondition": "conjuration or illusion range and duration",
+						"value": 1
+					}
+				]
+			},
+			{
+				"id": "elf-sense-thoughts-trait",
+				"name": "Sense Thoughts",
+				"description": "Detect thoughts SLA 1/day, CL = character level.",
+				"replaces": [
+					"elven-immunities-trait",
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Detect thoughts SLA 1/day, CL = character level."
+					}
+				]
+			},
+			{
+				"id": "elf-shadowhunter-trait",
+				"name": "Shadowhunter",
+				"description": "Nonmagical weapons (including natural/unarmed) deal half damage to incorporeal targets. Heal physical ability damage from undead attacks at 2 points per score per day. +2 saves to remove negative levels.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Nonmagical weapons (including natural/unarmed) deal half damage to incorporeal targets. Heal physical ability damage from undead attacks at 2 points per score per day."
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "SavingThrows",
+						"situationalCondition": "remove negative levels",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-shadowplay-trait",
+				"name": "Shadowplay",
+				"description": "+1 caster level for darkness/light/shadow descriptor spells. Gain fetchling spell-like abilities racial trait.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CasterLevel",
+						"situationalCondition": "darkness, light or shadow spells",
+						"value": 1
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Gain fetchling spell-like abilities racial trait."
+					}
+				]
+			},
+			{
+				"id": "elf-silent-hunter-trait",
+				"name": "Silent Hunter",
+				"description": "Moving Stealth penalty reduced by 5. Stealth while running allowed at -20 total penalty.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Moving Stealth penalty reduced by 5. Stealth while running allowed at -20 total penalty."
+					}
+				]
+			},
+			{
+				"id": "elf-slender-trait",
+				"name": "Slender",
+				"description": "+2 racial Escape Artist, CMB to escape grapple, CMD vs grapple.",
+				"replaces": [
+					"elven-immunities-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Escape Artist",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CMB",
+						"type": "racial",
+						"situationalCondition": "escape grapple",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "CMD",
+						"type": "racial",
+						"situationalCondition": "vs grapple",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-sovyrian-born-trait",
+				"name": "Sovyrian-Born",
+				"description": "+2 racial Knowledge (history/local) and Spellcraft.",
+				"replaces": [
+					"elven-magic-trait",
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (history)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (local)",
+						"type": "racial",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Spellcraft",
+						"type": "racial",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-spirit-of-the-waters-trait",
+				"name": "Spirit of the Waters",
+				"description": "+4 racial Swim, always take 10 swimming, Aquan bonus language. Proficient with longspear, trident, net.",
+				"replaces": [
+					"elven-magic-trait",
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Swim",
+						"type": "racial",
+						"value": 4
+					},
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Always take 10 swimming. Aquan bonus language. Proficient with longspear, trident, net."
+					}
+				]
+			},
+			{
+				"id": "elf-tongue-of-the-sea-trait",
+				"name": "Tongue of the Sea",
+				"description": "Starting Azlanti/Elven. Bonus Aboleth, Abyssal, Aklo, Aquan, Common, Undercommon.",
+				"replaces": [
+					"elf-languages-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Starting Azlanti/Elven. Bonus Aboleth, Abyssal, Aklo, Aquan, Common, Undercommon."
+					}
+				]
+			},
+			{
+				"id": "elf-urbanite-trait",
+				"name": "Urbanite",
+				"description": "+2 racial Diplomacy to gather information and Sense Motive to get a social hunch.",
+				"replaces": [
+					"keen-senses-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Diplomacy",
+						"type": "racial",
+						"situationalCondition": "gather information",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Sense Motive",
+						"type": "racial",
+						"situationalCondition": "get social hunch",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-vigilance-trait",
+				"name": "Vigilance",
+				"description": "+2 dodge AC vs chaotic attackers.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "ArmorClass",
+						"type": "dodge",
+						"situationalCondition": "vs chaotic creature",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-voice-in-the-darkness-trait",
+				"name": "Voice in the Darkness",
+				"description": "Requires Cha 13+. +2 Intimidate/Stealth in dim light or darker.",
+				"replaces": [
+					"elven-weapon-familiarity-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "DescriptiveEffectValue",
+						"description": "Requires Charisma 13 or higher."
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Intimidate",
+						"situationalCondition": "in dim light or darkness",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Stealth",
+						"situationalCondition": "in dim light or darkness",
+						"value": 2
+					}
+				]
+			},
+			{
+				"id": "elf-woodcraft-trait",
+				"name": "Woodcraft",
+				"description": "+1 racial Knowledge (nature) and Survival, increased to +2 in forests.",
+				"replaces": [
+					"elven-magic-trait"
+				],
+				"effectValues": [
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (nature)",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Knowledge (nature)",
+						"type": "racial",
+						"situationalCondition": "in forest",
+						"value": 2
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"value": 1
+					},
+					{
+						"effectValueType": "Bonus",
+						"targetPropertyName": "Survival",
+						"type": "racial",
+						"situationalCondition": "in forest",
+						"value": 2
+					}
+				]
+			}
+		]
+	}
+]

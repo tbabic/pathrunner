@@ -8,7 +8,7 @@ const RaceView = registerComponent('race-view', {
 
 	data() {
 		return {
-			races: ['Human', 'Elf'],
+			races: racesRepository.getNames(),
 			racialOptions: null
 		};
 	},
@@ -87,18 +87,18 @@ const RaceView = registerComponent('race-view', {
 
 	methods: {
 		selectRace(name) {
-			this.racialOptions = RacialOptionsFactory[name.toLowerCase()]();
-
+			this.racialOptions = racesRepository.get(name);
+		
 			const race = new Race();
 			race.name = this.racialOptions.name;
 			race.description = this.racialOptions.description;
-
+		
 			for (const trait of this.racialOptions.baseRacialTraits) {
 				const racialTrait = new CharacterRacialTrait();
 				racialTrait.trait = trait;
 				race.racialTraits.push(racialTrait);
 			}
-
+		
 			race.applyTo(this.character);
 		},
 
